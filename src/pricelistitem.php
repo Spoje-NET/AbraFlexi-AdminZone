@@ -22,6 +22,12 @@ $oPage->onlyForLogged();
 $itemId = (int) $oPage->getRequestValue('id') ?: null;
 $errors = [];
 
+if (\is_string($_SESSION['accessory_error'] ?? null)) {
+    $errors[] = $_SESSION['accessory_error'];
+}
+
+unset($_SESSION['accessory_error']);
+
 try {
     $tree = PricelistTree::fetch();
     $choices = PricelistItem::fetchChoices();
@@ -113,6 +119,12 @@ try {
     if ($itemId !== null) {
         $side->addItem(new \Ease\Html\DivTag(
             new \Ease\TWB5\Panel(_('Picture'), 'info', new ui\ProductImageEditor($itemId)),
+            ['class' => 'mt-3'],
+        ));
+        // The stored code: the posted one may have been refused
+        $storedCode = trim((string) $cenik->getDataValue('kod'));
+        $side->addItem(new \Ease\Html\DivTag(
+            new \Ease\TWB5\Panel(_('Related products'), 'info', new ui\AccessoriesEditor($itemId, $storedCode, ProductAccessories::fetch($storedCode), PricelistItem::codeList('cenik'))),
             ['class' => 'mt-3'],
         ));
     }

@@ -29,6 +29,11 @@ namespace AdminZone;
 final class PricelistItem
 {
     /**
+     * Length of the code (kod) in AbraFlexi.
+     */
+    public const CODE_LENGTH = 64;
+
+    /**
      * VAT rates of the item (AbraFlexi typSzbDphK), the names are given by translate().
      */
     public const VAT_RATES = ['typSzbDph.dphZakl', 'typSzbDph.dphSniz', 'typSzbDph.dphSniz2', 'typSzbDph.dphOsv'];
@@ -152,9 +157,11 @@ final class PricelistItem
     }
 
     /**
+     * Records of an evidence that has codes and names.
+     *
      * @return array<string, string> code => name
      */
-    private static function codeList(string $evidence): array
+    public static function codeList(string $evidence): array
     {
         $record = new \AbraFlexi\RO(null, ['evidence' => $evidence, 'nativeTypes' => false]);
         $rows = $record->getColumnsFromAbraFlexi(['kod', 'nazev'], ['limit' => 0], 'kod');
@@ -187,8 +194,8 @@ final class PricelistItem
 
         if ($code === '') {
             $errors[] = _('The code is required: ClientZone finds the item by it');
-        } elseif (mb_strlen($code) > 30) {
-            $errors[] = _('The code is longer than 30 characters');
+        } elseif (mb_strlen($code) > self::CODE_LENGTH) {
+            $errors[] = sprintf(_('The code is longer than %d characters'), self::CODE_LENGTH);
         }
 
         $data['kod'] = $code;

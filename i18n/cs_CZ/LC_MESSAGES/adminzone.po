@@ -3720,3 +3720,63 @@ msgstr "nic po splatnosti"
 
 msgid "open-ended"
 msgstr "na dobu neurčitou"
+
+msgid "Related products"
+msgstr "Příslušenství"
+
+msgid "Belongs to"
+msgstr "Je příslušenstvím k"
+
+msgid "Accessories of this item"
+msgstr "Příslušenství této položky"
+
+msgid "belongs to"
+msgstr "je příslušenstvím k"
+
+msgid "has the accessory"
+msgstr "má příslušenství"
+
+msgid "cannot be ordered without it"
+msgstr "bez hlavního produktu nelze objednat"
+
+msgid "required"
+msgstr "povinné"
+
+msgid "none"
+msgstr "žádné"
+
+msgid "ClientZone adds the required main product to the cart. In AbraFlexi it is an accessory with the note %s."
+msgstr "ClientZone přidá povinný hlavní produkt do košíku. V AbraFlexi jde o příslušenství s poznámkou %s."
+
+msgid "Choose the product"
+msgstr "Vyberte produkt"
+
+msgid "A product cannot be an accessory of itself"
+msgstr "Produkt nemůže být příslušenstvím sebe sama"
+
+msgid "The products are already related this way"
+msgstr "Tato vazba už existuje"
+
+msgid "The products would require each other"
+msgstr "Produkty by se vyžadovaly navzájem"
+
+msgid "Requires %s, which is not offered: customers who do not have it cannot order this item"
+msgstr "Vyžaduje %s, který se neprodává: kdo ho nemá, položku neobjedná"
+
+msgid "The required products require each other in a circle"
+msgstr "Povinné produkty se vyžadují v kruhu"
+
+msgid "The relation was not removed"
+msgstr "Vazba nebyla odebrána"
+
+msgid "The pricelist has no item %s"
+msgstr "Ceník nemá položku %s"
+
+msgid "The relation was not saved"
+msgstr "Vazba nebyla uložena"
+
+msgid "AbraFlexi did not accept the change"
+msgstr "AbraFlexi změnu nepřijalo"
+
+msgid "The code is longer than %d characters"
+msgstr "Kód je delší než %d znaků"

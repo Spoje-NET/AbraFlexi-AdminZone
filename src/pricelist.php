@@ -32,7 +32,8 @@ $severity = \in_array($severity, PricelistFinding::SEVERITIES, true) ? $severity
 try {
     $items = PricelistChecker::fetch();
     $expected = array_filter(array_map('trim', explode(',', (string) \Ease\Shared::cfg('PRICELIST_EXPECTED_PRODUCTS', ''))));
-    $findings = (new PricelistChecker($expected))->check($items);
+    $findings = array_merge((new PricelistChecker($expected))->check($items), ProductAccessories::check($items, ProductAccessories::fetch()));
+    usort($findings, static fn (PricelistFinding $a, PricelistFinding $b): int => [$a->rank(), $a->code, $a->rule] <=> [$b->rank(), $b->code, $b->rule]);
     $oPage->container->addItem(new ui\PricelistReport(
         $items,
         $findings,

@@ -48,7 +48,7 @@ class PricelistItemForm extends \Ease\TWB5\Form
         $left = new \Ease\Html\DivTag(null, ['class' => 'col-lg-6']);
         $right = new \Ease\Html\DivTag(null, ['class' => 'col-lg-6']);
 
-        $left->addItem(self::field(_('Code'), 'kod', self::input('kod', self::value($values, 'kod'), ['maxlength' => '30', 'required' => 'required']), _('ClientZone finds the item by this code')));
+        $left->addItem(self::field(_('Code'), 'kod', self::input('kod', self::value($values, 'kod'), ['maxlength' => (string) PricelistItem::CODE_LENGTH, 'required' => 'required']), _('ClientZone finds the item by this code')));
         $left->addItem(self::field(_('Name'), 'nazev', self::input('nazev', self::value($values, 'nazev'), ['maxlength' => '255', 'required' => 'required'])));
         $left->addItem(self::field(_('Description for customers'), 'popis', '<textarea class="form-control" id="popis" name="popis" rows="4">'.self::e(self::value($values, 'popis')).'</textarea>'));
 

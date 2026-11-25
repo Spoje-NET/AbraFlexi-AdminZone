@@ -1,3 +1,12 @@
+abraflexi-adminzone (0.5.0) unstable; urgency=medium
+
+  * Related products of a pricelist item (AbraFlexi accessories): the note
+    VYZADUJE makes ClientZone order the main product as well.
+  * Pricelist check: a required product must be offered, no circles.
+  * The code of an item may have 64 characters as in AbraFlexi.
+
+ -- vitex <info@vitexsoftware.cz>  Wed, 25 Nov 2026 03:30:00 +0100
+
 abraflexi-adminzone (0.4.0) unstable; urgency=medium
 
   * IPEX, Subreg and SledovaniTV moved to the extension packages
