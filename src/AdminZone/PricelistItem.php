@@ -361,6 +361,11 @@ final class PricelistItem
     }
 
     /**
+     * Reason AbraFlexi gave when the last save() failed, empty otherwise.
+     */
+    public static string $lastError = '';
+
+    /**
      * Store the item and its place in the tree.
      *
      * @param array<string, mixed> $data  result of normalize()['data']
@@ -371,10 +376,18 @@ final class PricelistItem
      */
     public static function save(array $data, ?int $id, ?int $node): ?int
     {
+        self::$lastError = '';
         $cenik = new \AbraFlexi\Cenik($id);
         $cenik->takeData($data);
 
-        if (!$cenik->sync()) {
+        try {
+            if (!$cenik->sync()) {
+                return null;
+            }
+        } catch (\AbraFlexi\Exception $exc) {
+            // AbraFlexi refuses e.g. a code that another item already uses (HTTP 400)
+            self::$lastError = $exc->getMessage();
+
             return null;
         }
 

@@ -70,8 +70,8 @@ try {
                     exit;
                 }
 
-                error_log('AdminZone pricelist item save failed: '.implode('; ', array_map(static fn ($message): string => json_encode($message, \JSON_UNESCAPED_UNICODE) ?: '', $cenik->getStatusMessages())));
-                $errors[] = _('AbraFlexi did not accept the item, it was not saved');
+                error_log('AdminZone pricelist item save failed: '.(PricelistItem::$lastError !== '' ? PricelistItem::$lastError : implode('; ', array_map(static fn ($message): string => json_encode($message, \JSON_UNESCAPED_UNICODE) ?: '', $cenik->getStatusMessages()))));
+                $errors[] = _('AbraFlexi did not accept the item, it was not saved').(PricelistItem::$lastError !== '' ? ': '.PricelistItem::$lastError : '');
             }
         }
     }
