@@ -53,6 +53,7 @@ class ExtIdGrid extends \Ease\Html\TableTag
             ));
 
             $this->addItem($this->companyHint());
+            parent::finalize();
 
             return;
         }

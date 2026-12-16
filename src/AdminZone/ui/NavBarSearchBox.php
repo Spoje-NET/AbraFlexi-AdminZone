@@ -36,7 +36,6 @@ class NavBarSearchBox extends \Ease\TWB5\Form
             'placeholder' => _('Search'),
             'aria-label' => _('Search'),
             'autocomplete' => 'off',
-            'style' => 'min-width: 180px; max-width: 280px;',
         ]));
         $this->addItem(new \Ease\Html\ButtonTag(
             '<i class="fa fa-search" aria-hidden="true"></i>',

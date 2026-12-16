@@ -28,7 +28,7 @@ class MainMenu extends \Ease\Html\DivTag
 
         if (!$user instanceof \AdminZone\User || !$user->isLogged()) {
             $nav->addMenuItem(
-                new \Ease\Html\ATag('login.php', _('Sign In'), ['class' => 'btn btn-glow btn-sm ms-2']),
+                new \Ease\Html\ATag('login.php', _('Sign In'), ['class' => 'btn btn-line btn-sm ms-2']),
                 true,
                 'right',
             );
